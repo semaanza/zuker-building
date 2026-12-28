@@ -29,7 +29,7 @@ Order: tooling cleanup, TinaCMS, Astro 5, Tailwind 4, then Astro 7. Astro 5 is a
 
 ### Use Tailwind's Vite plugin and CSS config
 
-Use `@tailwindcss/vite` with a global stylesheet imported by `Layout.astro`. The only customization in `tailwind.config.js`, the `hero-pattern` background, moves into an `@theme` block. Run the official `@tailwindcss/upgrade` tool, then review its diff. Keeping the JavaScript config through `@config` would work, but isn't worth it for one value.
+Use `@tailwindcss/vite` with a global stylesheet imported by `Layout.astro`. The only customization in `tailwind.config.js`, the `hero-pattern` background, moves into an `@theme` block. Apply the class renames by hand: only `shadow-sm` and `outline-none` are affected, and the official upgrade tool installs packages in a way that bypasses the release-age rule below. Keeping the JavaScript config through `@config` would work, but isn't worth it for one value.
 
 Add a base rule that restores `cursor: pointer` on buttons, since Tailwind 4 drops it.
 
@@ -48,6 +48,14 @@ Set `compressHTML: true`. Astro 7's new default can remove spaces between inline
 ### Pin the toolchain
 
 Add `.nvmrc` with Node 24, which Astro 7 and the Tina CLI both support and which is already used locally. Set `packageManager` to the current pnpm 8.15.1, which leaves the lockfile format alone. Declare `react` and `react-dom` 18.3.1 explicitly, since TinaCMS requires them as peers.
+
+### Only use package versions at least 7 days old
+
+The owner's npm config sets `min-release-age=7`, which pnpm 8 ignores. Resolve the lockfile against registry data filtered to that age, and check every locked version's publish date before committing. Where the newest release is too recent, use the newest allowed one.
+
+### Use the Netlify adapter for builds only
+
+In dev, the adapter starts an edge functions emulator that this site does not use and that crashes with recent Deno versions. The adapter has no option to disable it, so `astro.config.mjs` leaves the adapter out for `astro dev`.
 
 ### Correct the tsconfig
 

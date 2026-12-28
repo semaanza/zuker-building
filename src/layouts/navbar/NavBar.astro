@@ -5,7 +5,9 @@ const navbarData = await client.queries.global({
 	relativePath: "navbar.json",
 })
 
-const services = navbarData.data.global.services
+const { global } = navbarData.data
+const navbar = global.__typename === "GlobalNavbar" ? global : undefined
+const services = navbar?.services
 ---
 
 <script>
@@ -94,7 +96,7 @@ const services = navbarData.data.global.services
 				<span class="sr-only">Zuker Building</span>
 				<img
 					class="h-8 w-auto"
-					src={navbarData?.data?.global?.logo?.logoImage}
+					src={navbar?.logo?.logoImage}
 					alt="Zuker Building Logo"
 				/>
 			</a>
@@ -152,7 +154,7 @@ const services = navbarData.data.global.services
 				</div>
 			</div>
 			{
-				navbarData?.data?.global?.navItems?.map(
+				navbar?.navItems?.map(
 					(navItem: { linkHref: string; linkName: string }) => (
 						<a
 							href={navItem?.linkHref}
@@ -201,7 +203,7 @@ const services = navbarData.data.global.services
 					<span class="sr-only">Zuker Building</span>
 					<img
 						class="h-8 w-auto"
-						src={navbarData?.data?.global?.logo?.logoImage}
+						src={navbar?.logo?.logoImage}
 						alt="Zuker Building Logo"
 					/>
 				</a>
@@ -243,7 +245,7 @@ const services = navbarData.data.global.services
 							</a>
 						</div>
 						{
-							navbarData?.data?.global?.navItems?.map((navItem) => (
+							navbar?.navItems?.map((navItem) => (
 								<a
 									href={navItem?.linkHref}
 									class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"

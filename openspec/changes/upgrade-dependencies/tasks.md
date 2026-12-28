@@ -21,14 +21,14 @@
 
 ## 4. Astro 5
 
-- [ ] 4.1 Upgrade to Astro 5 with the matching Netlify adapter, `@astrojs/tailwind` 6, `@astrojs/check` 0.9 and TypeScript 5.x; verify the dev server starts
-- [ ] 4.2 Remove the invalid `adapters` key from `astro.config.mjs`; verify the build still uses the Netlify adapter
-- [ ] 4.3 Correct `include` and `exclude` in `tsconfig.json` and fix the type errors this reveals; verify `astro check` reports no errors
-- [ ] 4.4 Compare all pages with the baseline; verify there are no unexplained differences
+- [x] 4.1 Upgrade to Astro 5 with the matching Netlify adapter, `@astrojs/tailwind` 6, `@astrojs/check` 0.9 and TypeScript 5.x; verify the dev server starts
+- [x] 4.2 Remove the invalid `adapters` key from `astro.config.mjs`; verify the build still uses the Netlify adapter
+- [x] 4.3 Correct `include` and `exclude` in `tsconfig.json` and fix the type errors this reveals; verify `astro check` reports no errors
+- [x] 4.4 Compare all pages with the baseline; verify there are no unexplained differences
 
 ## 5. Tailwind 4
 
-- [ ] 5.1 Run `@tailwindcss/upgrade`, replace `@astrojs/tailwind` with `@tailwindcss/vite`, and import a global stylesheet in `Layout.astro`; verify styles load and no `tailwind.config.js` remains
+- [ ] 5.1 Apply the Tailwind 4 class renames, replace `@astrojs/tailwind` with `@tailwindcss/vite`, and import a global stylesheet in `Layout.astro`; verify styles load and no `tailwind.config.js` remains
 - [ ] 5.2 Move `hero-pattern` into `@theme` and restore the pointer cursor on buttons; verify the hero image shows in both dev and the production build
 - [ ] 5.3 Change the mobile menu script in `NavBar.astro` to use `style.translate`; verify the menu opens, closes with its button, and closes after choosing Contact or Services
 - [ ] 5.4 Compare all pages with the baseline, checking shadows, borders, spacing and focus outlines; verify there are no unexplained differences

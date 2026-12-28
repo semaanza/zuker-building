@@ -1,8 +1,8 @@
 {
 	"extends": "astro/tsconfigs/base",
-	"include": ["src/**/*, astro.config.*"],
-	"exclude": ["node_modules/*"],
+	"include": [".astro/types.d.ts", "**/*"],
+	"exclude": ["dist", ".netlify", "public"],
 	"compilerOptions": {
-		"baseUrl": ".",
-	},
+		"baseUrl": "."
+	}
 }

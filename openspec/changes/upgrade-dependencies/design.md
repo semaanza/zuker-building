@@ -57,6 +57,10 @@ The owner's npm config sets `min-release-age=7`, which pnpm 8 ignores. Resolve t
 
 In dev, the adapter starts an edge functions emulator that this site does not use and that crashes with recent Deno versions. The adapter has no option to disable it, so `astro.config.mjs` leaves the adapter out for `astro dev`.
 
+### Keep the dev server in the foreground
+
+Astro 7 moves `astro dev` to the background when an AI agent runs it, which makes `tinacms dev` shut down its content server. The `dev` script passes `--ignore-lock` to prevent that.
+
 ### Correct the tsconfig
 
 Use Astro's recommended `include` and `exclude`. Fix type errors this reveals without changing behavior.

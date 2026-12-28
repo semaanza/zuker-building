@@ -21,7 +21,7 @@ const services = navbar?.services
 	// 	}, 500)
 	// }
 
-	const mobileMenuCloseOptions = (mobileMenu) => {
+	const mobileMenuCloseOptions = (mobileMenu: HTMLElement) => {
 		mobileMenu.ariaLabel = "closed"
 		mobileMenu.style.translate = "500px"
 		setTimeout(() => {
@@ -134,7 +134,7 @@ const services = navbar?.services
 					<div class="p-4">
 						{
 							services?.servicesItems?.map(
-								(service: { serviceHref: string; serviceName: string }) => (
+								(service) => (
 									<div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm leading-6 hover:bg-gray-50">
 										<div class="flex-auto">
 											<a
@@ -155,7 +155,7 @@ const services = navbar?.services
 			</div>
 			{
 				navbar?.navItems?.map(
-					(navItem: { linkHref: string; linkName: string }) => (
+					(navItem) => (
 						<a
 							href={navItem?.linkHref}
 							class="text-sm font-semibold leading-6 text-gray-900"

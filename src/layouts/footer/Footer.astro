@@ -21,11 +21,7 @@ const footer = global.__typename === "GlobalFooter" ? global : undefined
 		>
 			{
 				footer?.footerSocialLinks?.map(
-					(item: {
-						socialHref: string
-						socialName: string
-						socialImage: string
-					}) => (
+					(item) => (
 						<a
 							href={`https://www.${item?.socialHref}`}
 							target="_blank"

@@ -9,6 +9,8 @@ const isDev = process.argv.includes("dev")
 // https://astro.build/config
 export default defineConfig({
 	output: "server",
+	// Keep spaces between inline elements, as in earlier Astro versions.
+	compressHTML: true,
 	adapter: isDev ? undefined : netlify(),
 	vite: {
 		plugins: [tailwindcss()],

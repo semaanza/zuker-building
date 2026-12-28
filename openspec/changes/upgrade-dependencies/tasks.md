@@ -14,10 +14,10 @@
 
 ## 3. TinaCMS
 
-- [ ] 3.1 Upgrade `tinacms` to 3.x and `@tinacms/cli` to 4.x, and declare `react` and `react-dom` 18.3.1; verify there are no peer dependency errors
-- [ ] 3.2 Remove the unused `HeadingIcon` import from `Testimonials.astro`; verify the testimonials still render
-- [ ] 3.3 Regenerate the Tina client and `tina-lock.json`; verify `pnpm dev` serves all pages with their content
-- [ ] 3.4 Open `/admin` locally, edit and save one home page field, then revert it; verify the only content diff was that field
+- [x] 3.1 Upgrade `tinacms` to 3.x and `@tinacms/cli` to 4.x, and declare `react` and `react-dom` 18.3.1; verify there are no peer dependency errors
+- [x] 3.2 Remove the unused `HeadingIcon` import from `Testimonials.astro`; verify the testimonials still render
+- [x] 3.3 Regenerate the Tina client and `tina-lock.json`; verify `pnpm dev` serves all pages with their content
+- [x] 3.4 Open `/admin` locally, edit and save one home page field, then revert it; verify the only content diff was that field (result: Tina also drops empty `image` values from the services list on save; the rendered pages are unchanged)
 
 ## 4. Astro 5
 

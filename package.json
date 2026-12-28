@@ -20,6 +20,7 @@
 		"tabWidth": 2,
 		"singleQuote": false,
 		"jsxSingleQuote": false,
+		"tailwindStylesheet": "./src/styles/global.css",
 		"plugins": [
 			"prettier-plugin-tailwindcss",
 			"prettier-plugin-astro"
@@ -28,11 +29,11 @@
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
 		"@astrojs/netlify": "^6.6.5",
-		"@astrojs/tailwind": "^6.0.2",
+		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^5.18.2",
 		"react": "18.3.1",
 		"react-dom": "18.3.1",
-		"tailwindcss": "^3.4.1",
+		"tailwindcss": "^4.3.5",
 		"tinacms": "^3.15.4",
 		"typescript": "^5.9.3"
 	},

@@ -28,9 +28,9 @@
 
 ## 5. Tailwind 4
 
-- [ ] 5.1 Apply the Tailwind 4 class renames, replace `@astrojs/tailwind` with `@tailwindcss/vite`, and import a global stylesheet in `Layout.astro`; verify styles load and no `tailwind.config.js` remains
-- [ ] 5.2 Move `hero-pattern` into `@theme` and restore the pointer cursor on buttons; verify the hero image shows in both dev and the production build
-- [ ] 5.3 Change the mobile menu script in `NavBar.astro` to use `style.translate`; verify the menu opens, closes with its button, and closes after choosing Contact or Services
+- [x] 5.1 Apply the Tailwind 4 class renames, replace `@astrojs/tailwind` with `@tailwindcss/vite`, and import a global stylesheet in `Layout.astro`; verify styles load and no `tailwind.config.js` remains
+- [x] 5.2 Move `hero-pattern` into `@theme` and restore the pointer cursor on buttons; verify the hero image shows in both dev and the production build
+- [x] 5.3 Change the mobile menu script in `NavBar.astro` to use `style.translate`; verify the menu opens, closes with its button, and closes after choosing Contact or Services
 - [ ] 5.4 Compare all pages with the baseline, checking shadows, borders, spacing and focus outlines; verify there are no unexplained differences
 
 ## 6. Astro 7

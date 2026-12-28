@@ -23,7 +23,7 @@ const services = navbar?.services
 
 	const mobileMenuCloseOptions = (mobileMenu) => {
 		mobileMenu.ariaLabel = "closed"
-		mobileMenu.style.transform = "translateX(500px)"
+		mobileMenu.style.translate = "500px"
 		setTimeout(() => {
 			mobileMenu.classList.add("invisible")
 		}, 300)
@@ -56,7 +56,7 @@ const services = navbar?.services
 			if (mobileMenu?.ariaLabel === "closed") {
 				mobileMenu.classList.remove("invisible")
 				mobileMenu.ariaLabel = "open"
-				mobileMenu.style.transform = "translateX(0px)"
+				mobileMenu.style.translate = "0px"
 			}
 			if (mobileMenu?.ariaLabel === "open") {
 				document
@@ -210,7 +210,7 @@ const services = navbar?.services
 				<button
 					type="button"
 					id="mobile-menu-close-button"
-					class="-m-2.5 rounded-md p-2.5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-900/10"
+					class="-m-2.5 rounded-md p-2.5 text-gray-700 hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-gray-900/10"
 					aria-label="Close menu"
 				>
 					<span class="sr-only">Close menu</span>

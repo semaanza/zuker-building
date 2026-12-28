@@ -7,10 +7,10 @@
 
 ## 2. Tooling cleanup
 
-- [ ] 2.1 Remove `emailjs` and `emailjs-com`; verify no source file imports them and the site still starts
-- [ ] 2.2 Add `.nvmrc` (Node 24) and `packageManager` (pnpm 8.15.1); verify a clean `pnpm install --frozen-lockfile` succeeds
-- [ ] 2.3 Upgrade Prettier, its Astro and Tailwind plugins, and `@types/node` (24.x); verify `prettier --check src` parses every file, without reformatting the codebase
-- [ ] 2.4 Replace the starter text in `README.md` with this project's setup, commands and required Node version; verify each documented command runs
+- [x] 2.1 Remove `emailjs` and `emailjs-com`; verify no source file imports them and the site still starts
+- [x] 2.2 Add `.nvmrc` (Node 24) and `packageManager` (pnpm 8.15.1); verify a clean `pnpm install --frozen-lockfile` succeeds
+- [x] 2.3 Upgrade Prettier, its Astro and Tailwind plugins, and `@types/node` (24.x); verify `prettier --check src` parses every file, without reformatting the codebase
+- [x] 2.4 Replace the starter text in `README.md` with this project's setup, commands and required Node version; verify each documented command runs
 
 ## 3. TinaCMS
 

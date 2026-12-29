@@ -41,9 +41,9 @@
 ## 7. Integration checks
 
 - [x] 7.1 From a clean install, run the full `pnpm build`; verify it succeeds, or that any failure is only Tina Cloud waiting to index the branch (result: fails only on the Tina Cloud schema check; passes with that check skipped, and the packaged function serves all pages)
-- [ ] 7.2 With the owner's approval, push `site-upgrade` and open the Netlify deploy preview; verify the build uses Node 24 and all pages match the baseline
-- [ ] 7.3 On the preview, sign in to `/admin`; verify content loads
-- [ ] 7.4 With the owner's approval, submit one labelled test through the contact form; verify the success message appears and the email arrives
+- [ ] 7.2 With the owner's approval, push `site-upgrade` and open the Netlify deploy preview; verify the build uses Node 24 and all pages match the baseline (preview built and the owner confirmed it loads with content; Node version not confirmed)
+- [ ] 7.3 On the preview, sign in to `/admin`; verify content loads (deferred by the owner: no Tina login available yet)
+- [ ] 7.4 With the owner's approval, submit one labelled test through the contact form; verify the success message appears and the email arrives (deferred by the owner)
 
 ## Workflow follow-up
 

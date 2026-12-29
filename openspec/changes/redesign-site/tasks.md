@@ -40,3 +40,4 @@
 - Owner reviews the preview and supplies the Instagram address and original kitchen photos, if available.
 - Merge to `master` only after the owner approves.
 - Archive `upgrade-dependencies`, then this change.
+- Later: add star ratings to the customer reviews in the Testimonials section, using the rating each customer actually gave. This needs a rating field in the CMS.

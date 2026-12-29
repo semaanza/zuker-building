@@ -1,270 +1,155 @@
 ---
 import { client } from "../../../tina/__generated__/client"
+import Photo from "../../components/Photo.astro"
 
-const navbarData = await client.queries.global({
-	relativePath: "navbar.json",
-})
-
-const { global } = navbarData.data
+const { global } = (
+	await client.queries.global({ relativePath: "navbar.json" })
+).data
 const navbar = global.__typename === "GlobalNavbar" ? global : undefined
-const services = navbar?.services
+
+const links = [
+	{ name: navbar?.services?.servicesTitle || "Services", href: "/#services" },
+	...(navbar?.navItems ?? []).flatMap((item) =>
+		item?.linkName && item.linkHref
+			? [{ name: item.linkName, href: item.linkHref }]
+			: [],
+	),
+]
 ---
 
-<script>
-	//Flyout Menu Display
-	// const flyoutMenuCloseOptions = (flyoutMenu) => {
-	// 	flyoutMenu.ariaLabel = "closed"
-	// 	flyoutMenu.style.opacity = "0"
-	// 	flyoutMenu.style.transform = "translateY(0px)"
-	// 	setTimeout(() => {
-	// 		flyoutMenu.classList.add("invisible")
-	// 	}, 500)
-	// }
-
-	const mobileMenuCloseOptions = (mobileMenu: HTMLElement) => {
-		mobileMenu.ariaLabel = "closed"
-		mobileMenu.style.translate = "500px"
-		setTimeout(() => {
-			mobileMenu.classList.add("invisible")
-		}, 300)
-	}
-
-	// document
-	// 	.getElementById("flyout-menu-button")
-	// 	?.addEventListener("click", () => {
-	// 		const flyoutMenu = document.getElementById("flyout-menu")
-	// 		if (flyoutMenu?.ariaLabel === "closed") {
-	// 			flyoutMenu.classList.remove("invisible")
-	// 			flyoutMenu.ariaLabel = "open"
-	// 			flyoutMenu.style.opacity = "1"
-	// 			flyoutMenu.style.transform = "translatey(20px)"
-	// 		} else if (flyoutMenu?.ariaLabel === "open") {
-	// 			flyoutMenuCloseOptions(flyoutMenu)
-	// 		}
-	// 	})
-	// document.getElementById("flyout-menu")?.addEventListener("mouseleave", () => {
-	// 	const flyoutMenu = document.getElementById("flyout-menu")
-	// 	if (flyoutMenu?.ariaLabel === "open") {
-	// 		flyoutMenuCloseOptions(flyoutMenu)
-	// 	}
-	// })
-	//Mobile Menu Display
-	document
-		.getElementById("mobile-display-button")
-		?.addEventListener("click", () => {
-			const mobileMenu = document.getElementById("mobile-menu")
-			if (mobileMenu?.ariaLabel === "closed") {
-				mobileMenu.classList.remove("invisible")
-				mobileMenu.ariaLabel = "open"
-				mobileMenu.style.translate = "0px"
-			}
-			if (mobileMenu?.ariaLabel === "open") {
-				document
-					.getElementById("mobile-menu-close-button")
-					?.addEventListener("click", () => {
-						mobileMenuCloseOptions(mobileMenu)
-					})
-			}
-		})
-	document.getElementById("mobile-menu")?.addEventListener("mouseleave", () => {
-		const mobileMenu = document.getElementById("mobile-menu")
-		if (mobileMenu?.ariaLabel === "open") {
-			mobileMenuCloseOptions(mobileMenu)
-		}
-	})
-	document.getElementById("mobile-contact")?.addEventListener("click", () => {
-		const mobileMenu = document.getElementById("mobile-menu")
-		if (mobileMenu?.ariaLabel === "open") {
-			mobileMenuCloseOptions(mobileMenu)
-		}
-	})
-	document.getElementById("mobile-services")?.addEventListener("click", () => {
-		const mobileMenu = document.getElementById("mobile-menu")
-		if (mobileMenu?.ariaLabel === "open") {
-			mobileMenuCloseOptions(mobileMenu)
-		}
-	})
-</script>
-
-<header>
-	<nav
-		class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
-		aria-label="Global navigation"
-	>
-		<div class="flex lg:flex-1">
-			<a href="/" class="-m-1.5 p-1.5">
-				<span class="sr-only">Zuker Building</span>
-				<img
-					class="h-8 w-auto"
-					src={navbar?.logo?.logoImage}
-					alt="Zuker Building Logo"
+<header class="sticky top-0 z-40 border-b border-navy/10 bg-white">
+	<nav class="wrap flex h-18 items-center gap-3 md:gap-9" aria-label="Main">
+		<a href="/" class="mr-auto">
+			{navbar?.logo?.logoImage ? (
+				<Photo
+					src={navbar.logo.logoImage}
+					alt="Zuker Building home"
+					sizes="82px"
+					widths={[82, 164, 246]}
+					eager
+					class="h-14 w-auto"
 				/>
-			</a>
-		</div>
-		<div class="hidden lg:flex lg:gap-x-12">
-			<div class="relative">
-				<a
-					id="flyout-menu-button"
-					href="/#services"
-					type="button"
-					class="flex items-center gap-x-1 text-sm font-semibold leading-6 text-gray-900"
-					aria-expanded="false"
-					aria-controls="services-menu"
-				>
-					{services?.servicesTitle}
-					<svg
-						class="h-5 w-5 flex-none text-gray-400"
-						viewBox="0 0 20 20"
-						fill="currentColor"
-						aria-hidden="true"
-					>
-						<path
-							fill-rule="evenodd"
-							d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-							clip-rule="evenodd"></path>
-					</svg>
-				</a>
-
-				<div
-					aria-label="closed"
-					id="services-menu"
-					class="absolute invisible transition ease-in-out duration-500 opacity-0 -left-8 top-full z-10 mt-3 w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5"
-					role="menu"
-				>
-					<div class="p-4">
-						{
-							services?.servicesItems?.map(
-								(service) => (
-									<div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm leading-6 hover:bg-gray-50">
-										<div class="flex-auto">
-											<a
-												href={service?.serviceHref}
-												class="block font-semibold text-gray-900"
-												role="menuitem"
-											>
-												{service?.serviceName}
-												<span class="absolute inset-0" />
-											</a>
-										</div>
-									</div>
-								),
-							)
-						}
-					</div>
-				</div>
-			</div>
-			{
-				navbar?.navItems?.map(
-					(navItem) => (
-						<a
-							href={navItem?.linkHref}
-							class="text-sm font-semibold leading-6 text-gray-900"
-						>
-							{navItem?.linkName}
-						</a>
-					),
-				)
-			}
-		</div>
-		<div class="lg:flex hidden lg:flex-1 lg:justify-end">
+			) : (
+				<span class="font-slab font-bold">Zuker Building</span>
+			)}
+		</a>
+		{links.map((link) => (
 			<a
-				href="/#contact"
-				class="text-sm font-semibold leading-6 text-gray-900"
-				aria-label="Contact us"
+				href={link.href}
+				class="hidden font-semibold text-navy underline-offset-8 hover:underline md:block"
 			>
-				Contact <span aria-hidden="true">&rarr;</span>
+				{link.name}
 			</a>
-		</div>
+		))}
+		<a href="/#contact" class="btn px-4 md:px-6">
+			<span>
+				<span class="max-sm:sr-only">Request an </span>
+				<span class="max-sm:capitalize">estimate</span>
+			</span>
+		</a>
 		<button
-			id="mobile-display-button"
-			class="lg:hidden flex justify-end"
+			id="menu-open"
+			type="button"
+			class="grid size-12 place-items-center text-navy md:hidden"
 			aria-label="Open menu"
+			aria-haspopup="dialog"
 			aria-expanded="false"
-			aria-controls="mobile-menu"
+			aria-controls="menu"
 		>
-			<a href="#" class="text-sm font-semibold leading-6 text-gray-900">
-				<span>Menu</span>
-			</a>
+			<svg
+				viewBox="0 0 24 24"
+				class="size-7"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				aria-hidden="true"
+			>
+				<path d="M3 6h18M3 12h18M3 18h18"></path>
+			</svg>
 		</button>
 	</nav>
-
-	<div
-		class="lg:hidden invisible top-0 h-full fixed p-2 right-0 z-10 bg-white w-full sm:w-96 ring-1 transition translate-x-full ease-in-out duration-500 overflow-y-auto rounded-l-3xl shadow-lg ring-gray-900/10"
-		id="mobile-menu"
-		role="dialog"
-		aria-modal="true"
-		aria-label="closed"
-	>
-		<div
-			class="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
-		>
-			<div class="flex items-center justify-between">
-				<a href="/" class="-m-1.5 p-1.5">
-					<span class="sr-only">Zuker Building</span>
-					<img
-						class="h-8 w-auto"
-						src={navbar?.logo?.logoImage}
-						alt="Zuker Building Logo"
-					/>
-				</a>
-				<button
-					type="button"
-					id="mobile-menu-close-button"
-					class="-m-2.5 rounded-md p-2.5 text-gray-700 hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-gray-900/10"
-					aria-label="Close menu"
-				>
-					<span class="sr-only">Close menu</span>
-					<svg
-						class="h-6 w-6"
-						fill="none"
-						viewBox="0 0 24 24"
-						stroke-width="1.5"
-						stroke="currentColor"
-						aria-hidden="true"
-					>
-						<path
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							d="M6 18L18 6M6 6l12 12"></path>
-					</svg>
-				</button>
-			</div>
-			<div class="mt-6 flow-root">
-				<div class="-my-6 divide-y divide-gray-500/10">
-					<div class="space-y-2 py-6">
-						<div class="-mx-3">
-							<a
-								type="button"
-								href="/#services"
-								class="flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-								aria-controls="mobile-services-menu"
-								aria-expanded="false"
-								id="mobile-services"
-							>
-								{services?.servicesTitle}
-							</a>
-						</div>
-						{
-							navbar?.navItems?.map((navItem) => (
-								<a
-									href={navItem?.linkHref}
-									class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-								>
-									{navItem?.linkName}
-								</a>
-							))
-						}
-					</div>
-					<div class="py-6">
-						<a
-							id="mobile-contact"
-							href="/#contact"
-							class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-							>Contact</a
-						>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
 </header>
+
+<dialog id="menu" aria-label="Menu">
+	<div class="flex h-18 items-center justify-end px-5">
+		<button
+			id="menu-close"
+			type="button"
+			class="grid size-12 place-items-center"
+			aria-label="Close menu"
+		>
+			<svg
+				viewBox="0 0 24 24"
+				class="size-7"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				aria-hidden="true"
+			>
+				<path d="M5 5l14 14M19 5L5 19"></path>
+			</svg>
+		</button>
+	</div>
+	<ul class="px-7 font-slab text-3xl font-bold">
+		{[...links, { name: "Request an estimate", href: "/#contact" }].map(
+			(link) => (
+				<li class="border-b border-white/20">
+					<a href={link.href} class="block py-5">
+						{link.name}
+					</a>
+				</li>
+			),
+		)}
+	</ul>
+</dialog>
+
+<style>
+	#menu {
+		position: fixed;
+		inset: 0 0 0 auto;
+		width: min(100%, 26rem);
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		margin: 0;
+		background: var(--color-navy);
+		color: white;
+	}
+
+	#menu::backdrop {
+		background: rgb(15 31 51 / 0.6);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		#menu[open] {
+			animation: slide-in 220ms ease-out;
+		}
+	}
+
+	@keyframes slide-in {
+		from {
+			translate: 100%;
+		}
+	}
+</style>
+
+<script>
+	const menu = document.getElementById("menu") as HTMLDialogElement
+	const openButton = document.getElementById("menu-open")!
+
+	openButton.addEventListener("click", () => {
+		menu.showModal()
+		openButton.setAttribute("aria-expanded", "true")
+	})
+	menu.addEventListener("close", () =>
+		openButton.setAttribute("aria-expanded", "false"),
+	)
+	menu.addEventListener("click", (event) => {
+		const target = event.target as HTMLElement
+		// A click on the dialog itself, not its contents, is on the backdrop
+		// or empty space.
+		if (target === menu || target.closest("a, #menu-close")) menu.close()
+	})
+	// The menu button disappears on wide screens, so the menu should too.
+	matchMedia("(width >= 48rem)").addEventListener("change", () => menu.close())
+</script>

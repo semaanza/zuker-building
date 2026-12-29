@@ -4,71 +4,70 @@
     {
       "images": [
         {
-          "imageTitle": "matey kitchen 3",
+          "imageTitle": "Bathroom rebuilt with a walk-in tiled shower",
+          "image": "/FunPic_20240919_105832717.jpg",
+          "beforeAfter": true
+        },
+        {
+          "imageTitle": "White kitchen with a large island and wood floors",
           "image": "/Facetune_ (1).jpg"
         },
         {
-          "imageTitle": "Matey kitchen 2",
-          "image": "/Facetune_.jpg"
-        },
-        {
-          "imageTitle": "Matey kitchen 1",
-          "image": "/IMG_3628.jpg"
-        },
-        {
-          "imageTitle": "Moore bathroom 2",
-          "image": "/20240918_150855.jpg"
-        },
-        {
-          "imageTitle": "Moore bathroom 1",
-          "image": "/20240918_150852.jpg"
-        },
-        {
-          "imageTitle": "Moore before and after",
-          "image": "/FunPic_20240919_105832717.jpg"
-        },
-        {
-          "imageTitle": "Harrison laundry",
-          "image": "/20250119_165849.jpg"
-        },
-        {
-          "imageTitle": "klemm shower/vanity",
-          "image": "/20241115_111248.jpg"
-        },
-        {
-          "imageTitle": "Klemm Shower",
+          "imageTitle": "Marble-look shower with black fixtures",
           "image": "/20241115_111235.jpg"
         },
         {
-          "imageTitle": "Klemm bathroom before/after",
-          "image": "/FunPic_20241125_220714978.jpg"
+          "imageTitle": "White vanity with black fixtures and sage green walls",
+          "image": "/IMG_2206.jpg"
         },
         {
-          "imageTitle": "open basement 2",
+          "imageTitle": "Kitchen island seating under glass pendant lights",
+          "image": "/Facetune_.jpg"
+        },
+        {
+          "imageTitle": "Basement laundry room with sage cabinets",
+          "image": "/20250119_165849.jpg"
+        },
+        {
+          "imageTitle": "Walk-in shower with pebble floor and grab bars",
+          "image": "/20240918_150855.jpg"
+        },
+        {
+          "imageTitle": "Carpeted basement with a dark open ceiling",
           "image": "/1736380122307.jpg"
         },
         {
-          "imageTitle": "LVP basement ",
-          "image": "/1736378301507.jpg"
+          "imageTitle": "Bathroom updated with a dark wood vanity and glass shower",
+          "image": "/FunPic_20241125_220714978.jpg",
+          "beforeAfter": true
         },
         {
-          "imageTitle": "open basement 1",
+          "imageTitle": "Bathroom with herringbone floor and glass shower door",
+          "image": "/IMG_2207.jpg"
+        },
+        {
+          "imageTitle": "Kitchen island with drawers and a marble-look top",
+          "image": "/IMG_3628.jpg"
+        },
+        {
+          "imageTitle": "Dark wood vanity beside a marble-look shower",
+          "image": "/20241115_111248.jpg"
+        },
+        {
+          "imageTitle": "Gray tiled shower with a built-in niche",
+          "image": "/20240918_150852.jpg"
+        },
+        {
+          "imageTitle": "Open basement with exposed beams and new carpet",
           "image": "/1736380190405.jpg"
         },
         {
-          "imageTitle": "Another Bathroom Test",
-          "image": "/IMG_2207.jpg",
-          "imageDescription": "This is a new bathroom"
+          "imageTitle": "Shower with built-in shelves and a black shower head",
+          "image": "/IMG_2217.jpg"
         },
         {
-          "imageTitle": "Bathroom Test",
-          "image": "/IMG_2206.jpg",
-          "imageDescription": "Test bathroom"
-        },
-        {
-          "imageTitle": "Shower Unit test",
-          "image": "/IMG_2217.jpg",
-          "imageDescription": "This is a shower unit"
+          "imageTitle": "Finished basement living room with recessed lights",
+          "image": "/1736378301507.jpg"
         }
       ],
       "_template": "gallery"

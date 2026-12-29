@@ -1,0 +1,44 @@
+---
+import Photo from "./Photo.astro"
+
+interface Props {
+	heading?: string | null
+	description?: string | null
+	image?: string | null
+}
+
+const { heading, description, image } = Astro.props
+
+// The text is saved as one block, so split it into readable paragraphs.
+const sentences = description?.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) ?? []
+const paragraphs: string[] = []
+for (let i = 0; i < sentences.length; i += 4) {
+	paragraphs.push(
+		sentences
+			.slice(i, i + 4)
+			.join("")
+			.trim(),
+	)
+}
+---
+
+<section aria-labelledby="about-heading">
+	<div class="wrap grid items-center gap-12 py-20 md:grid-cols-[1fr_1.4fr] md:gap-16 md:py-28">
+		{image && (
+			<Photo
+				src={image}
+				alt="Kitchen renovated by Zuker Building"
+				sizes="(width >= 48rem) 36vw, 90vw"
+				class="aspect-3/4 w-full max-w-md object-cover"
+			/>
+		)}
+		<div class="max-w-prose">
+			<h2 id="about-heading" class="section-title text-navy">
+				{heading}
+			</h2>
+			{paragraphs.map((paragraph) => (
+				<p class="mt-5">{paragraph}</p>
+			))}
+		</div>
+	</div>
+</section>

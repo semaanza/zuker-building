@@ -11,7 +11,7 @@ The published site SHALL deliver photos resized for the visitor's screen instead
 
 #### Scenario: Gallery thumbnail on a phone
 - **WHEN** a visitor opens the gallery on a phone
-- **THEN** no thumbnail image is wider than 1,000 pixels
+- **THEN** no thumbnail image is wider than 1,000 pixels, or 1,400 pixels for a before-and-after image, which holds two photos
 
 #### Scenario: Editor uploads a new photo
 - **WHEN** an editor adds a photo through the CMS

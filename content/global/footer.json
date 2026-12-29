@@ -5,12 +5,16 @@
   },
   "footerNavItems": [
     {
-      "linkName": "test link 2",
-      "linkHref": "/"
+      "linkName": "Services",
+      "linkHref": "/#services"
     },
     {
-      "linkName": "test link 1",
-      "linkHref": "/"
+      "linkName": "Gallery",
+      "linkHref": "/gallery"
+    },
+    {
+      "linkName": "Request an estimate",
+      "linkHref": "/#contact"
     }
   ],
   "footerSocialLinks": [
@@ -21,7 +25,7 @@
     },
     {
       "socialName": "Facebook",
-      "socialHref": "facebook.com",
+      "socialHref": "https://www.facebook.com/profile.php?id=61558543452872",
       "socialImage": "/facebook-f.svg"
     }
   ],

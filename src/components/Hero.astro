@@ -1,0 +1,41 @@
+---
+import Photo from "./Photo.astro"
+
+interface Props {
+	heading?: string | null
+	text?: string | null
+	image?: string | null
+	imageDescription?: string | null
+}
+
+const { heading, text, image, imageDescription } = Astro.props
+---
+
+<section class="bg-navy text-white" aria-labelledby="hero-heading">
+	<div class="md:grid md:min-h-[min(46rem,calc(100svh-4.5rem))] md:grid-cols-[1.15fr_1fr]">
+		<div class="flex flex-col items-start justify-center px-5 py-14 md:py-16 md:pr-14 md:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
+			<h1
+				id="hero-heading"
+				class="text-[clamp(2.375rem,1.4rem+3.6vw,4.25rem)] leading-[1.08]"
+			>
+				{heading}
+			</h1>
+			{text && <p class="mt-6 max-w-md text-xl text-white/85">{text}</p>}
+			<a href="#contact" class="btn mt-9 min-h-14 text-xl">
+				Request an estimate
+			</a>
+		</div>
+		{image && (
+			<div class="relative aspect-4/5 md:aspect-auto">
+				<Photo
+					src={image}
+					alt={imageDescription ?? ""}
+					sizes="(width >= 48rem) 46vw, 100vw"
+					widths={[480, 750, 960, 1400]}
+					eager
+					class="absolute inset-0 size-full object-cover"
+				/>
+			</div>
+		)}
+	</div>
+</section>

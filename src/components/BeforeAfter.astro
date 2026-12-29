@@ -1,0 +1,142 @@
+---
+import Photo from "./Photo.astro"
+
+interface Props {
+	/** One image with "before" on its left half and "after" on its right half. */
+	src: string
+	alt: string
+	sizes: string
+	class?: string
+}
+
+const { src, alt, sizes, class: className } = Astro.props
+
+// The combined photos have a white frame and center strip. These values show
+// one half at a time without them.
+const widths = [640, 960, 1400]
+const half = "absolute top-1/2 h-auto w-[211.7%] max-w-none -translate-y-1/2"
+---
+
+<div
+	class:list={["before-after relative isolate overflow-hidden", className]}
+	style="--split: 50%"
+>
+	<Photo
+		src={src}
+		alt={alt}
+		sizes={sizes}
+		widths={widths}
+		class={half}
+		style="left: -108.05%"
+	/>
+	<div class="before absolute inset-0">
+		<Photo
+			src={src}
+			alt=""
+			sizes={sizes}
+			widths={widths}
+			class={half}
+			style="left: -3.64%"
+		/>
+	</div>
+	<span class="label left-3" aria-hidden="true">
+		Before
+	</span>
+	<span class="label right-3" aria-hidden="true">
+		After
+	</span>
+	<input
+		type="range"
+		min="0"
+		max="100"
+		value="50"
+		aria-label={`Compare before and after: ${alt}`}
+		aria-valuetext="50% before"
+	/>
+	<span class="line" aria-hidden="true">
+		<span class="handle">
+			<svg
+				viewBox="0 0 24 24"
+				class="size-6"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+			>
+				<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path>
+			</svg>
+		</span>
+	</span>
+</div>
+
+<style>
+	.before {
+		clip-path: inset(0 calc(100% - var(--split)) 0 0);
+	}
+
+	.label {
+		position: absolute;
+		bottom: 0.75rem;
+		padding: 0.125rem 0.625rem;
+		background: var(--color-navy);
+		color: white;
+		font-size: 1rem;
+		font-weight: 600;
+		pointer-events: none;
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		/* Sideways drags move the slider; vertical ones still scroll the page. */
+		touch-action: pan-y;
+	}
+
+	.line {
+		position: absolute;
+		inset-block: 0;
+		left: var(--split);
+		width: 3px;
+		margin-left: -1.5px;
+		background: white;
+		pointer-events: none;
+	}
+
+	.handle {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+		background: white;
+		color: var(--color-navy);
+		translate: -50% -50%;
+	}
+
+	input:focus-visible ~ .line .handle {
+		outline: 3px solid var(--color-copper-light);
+		outline-offset: 3px;
+	}
+</style>
+
+<script>
+	for (const slider of document.querySelectorAll<HTMLElement>(
+		".before-after",
+	)) {
+		const input = slider.querySelector("input")!
+		const update = () => {
+			slider.style.setProperty("--split", `${input.value}%`)
+			input.setAttribute("aria-valuetext", `${input.value}% before`)
+		}
+		input.addEventListener("input", update)
+		// Browsers can restore a moved slider when the visitor comes back.
+		update()
+	}
+</script>

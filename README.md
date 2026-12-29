@@ -30,9 +30,9 @@ While `pnpm dev` is running, the content editor is at `localhost:4321/admin/inde
 ## Where things are
 
 - `content/`: page text, navigation and footer, edited through TinaCMS
-- `public/`: images and the contact form script
+- `public/`: photos, logos and icons
 - `src/`: pages, layouts and components
 - `tina/config.ts`: which content can be edited, using the schemas in `src/`
 - `openspec/`: plans for changes to the site
 
-The contact form sends email through [EmailJS](https://www.emailjs.com), loaded from a CDN in `src/layouts/Layout.astro`.
+The contact form sends email through [EmailJS](https://www.emailjs.com), loaded from a CDN in `src/components/Contact.astro`.

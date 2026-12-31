@@ -39,7 +39,7 @@ const steps = (process?.cards ?? []).flatMap((card) =>
 		: [],
 )
 const quotes = (testimonials?.testimonials ?? []).flatMap((t) =>
-	t?.quote ? [{ name: t.name ?? "", quote: t.quote }] : [],
+	t?.quote ? [{ name: t.name ?? "", quote: t.quote, rating: t.rating }] : [],
 )
 ---
 

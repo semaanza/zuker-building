@@ -41,3 +41,14 @@ Editors SHALL be able to change the text and photos of every home page section e
 #### Scenario: Changing the headline
 - **WHEN** an editor saves a new opening headline
 - **THEN** the home page shows the new headline
+
+### Requirement: Review stars reflect real ratings
+The home page SHALL show stars on a customer review only when a rating from 1 to 5 has been saved for that review.
+
+#### Scenario: Rating saved
+- **WHEN** a review has a saved rating of 4
+- **THEN** it shows four filled stars out of five
+
+#### Scenario: Rating unknown
+- **WHEN** a review has no saved rating
+- **THEN** the review appears without stars

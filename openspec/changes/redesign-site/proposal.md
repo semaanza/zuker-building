@@ -14,6 +14,7 @@ The site shows visitors a large logo and a form before any finished work, and it
 - Photos are resized for the visitor's screen.
 - Placeholder content removed from public view: clients' surnames and "test" labels in photo descriptions, and the Instagram link, which leads to Instagram's home page. The Facebook link now goes to the company's profile.
 - The 404 page says the page was not found, instead of "under construction".
+- Customer reviews can show a star rating, once the customer's actual rating is entered.
 - New editable CMS fields for the opening section, the services text, the process heading, and marking a photo as before-and-after. Existing fields keep their names.
 
 Out of scope: new pages, a phone number, a new logo, blog posts, analytics.

@@ -21,6 +21,7 @@
 - [x] 4.1 Build the opening section; verify the headline and button are visible at 390 by 844
 - [x] 4.2 Rebuild services, before-and-after, process, testimonials and about, in the specified order; verify the order, and that removing a section's content hides it without errors
 - [x] 4.3 Rebuild the estimate form and move the email script into it; verify with a simulated email service that missing fields, phone formats, success, failure, an unavailable service and repeated clicks behave as specified, without sending real email
+- [x] 4.4 Add an optional star rating to reviews; verify stars match a saved rating and stay hidden without one
 
 ## 5. Gallery
 
@@ -40,4 +41,4 @@
 - Owner reviews the preview and supplies the Instagram address and original kitchen photos, if available.
 - Merge to `master` only after the owner approves.
 - Archive `upgrade-dependencies`, then this change.
-- Later: add star ratings to the customer reviews in the Testimonials section, using the rating each customer actually gave. This needs a rating field in the CMS.
+- Enter the star ratings James and Andrea actually gave. Stars stay hidden until then.

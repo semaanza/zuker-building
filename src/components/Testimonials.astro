@@ -1,12 +1,15 @@
 ---
 interface Props {
 	heading?: string | null
-	testimonials: { name: string; quote: string }[]
+	testimonials: { name: string; quote: string; rating?: number | null }[]
 }
 
 const { heading, testimonials } = Astro.props
 // Saved quotes may already include quotation marks.
 const clean = (quote: string) => quote.trim().replace(/^["“]|["”]$/g, "")
+// Stars only appear for a real, saved rating.
+const isRating = (rating?: number | null): rating is number =>
+	[1, 2, 3, 4, 5].includes(rating ?? 0)
 ---
 
 <section class="bg-paper" aria-labelledby="testimonials-heading">
@@ -17,6 +20,25 @@ const clean = (quote: string) => quote.trim().replace(/^["“]|["”]$/g, "")
 		<div class="mt-12 grid items-start gap-12 md:grid-cols-2 md:gap-16">
 			{testimonials.map((testimonial) => (
 				<figure class="border-l-4 border-copper pl-6 md:pl-8">
+					{isRating(testimonial.rating) && (
+						<div
+							class="mb-4 flex gap-1"
+							role="img"
+							aria-label={`${testimonial.rating} out of 5 stars`}
+						>
+							{[1, 2, 3, 4, 5].map((star) => (
+								<svg
+									viewBox="0 0 24 24"
+									class:list={[
+										"size-6 stroke-copper stroke-[1.5]",
+										star <= testimonial.rating! ? "fill-copper" : "fill-none",
+									]}
+								>
+									<path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.500 9.500l6.600-.9z" />
+								</svg>
+							))}
+						</div>
+					)}
 					<blockquote class="text-xl leading-relaxed">
 						<p>“{clean(testimonial.quote)}”</p>
 					</blockquote>

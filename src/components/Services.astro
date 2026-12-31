@@ -1,0 +1,27 @@
+---
+interface Props {
+	heading?: string | null
+	description?: string | null
+	services: string[]
+}
+
+const { heading, description, services } = Astro.props
+---
+
+<section id="services" class="bg-paper" aria-labelledby="services-heading">
+	<div class="wrap grid gap-10 py-20 md:grid-cols-[1fr_1.6fr] md:gap-16 md:py-28">
+		<div>
+			<h2 id="services-heading" class="section-title text-navy">
+				{heading}
+			</h2>
+			{description && <p class="mt-5 max-w-md text-xl">{description}</p>}
+		</div>
+		<ul class="grid sm:grid-cols-2 sm:gap-x-10">
+			{services.map((service) => (
+				<li class="border-t-2 border-copper pt-4 pb-9 font-slab text-2xl font-bold text-navy lg:text-3xl">
+					{service}
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

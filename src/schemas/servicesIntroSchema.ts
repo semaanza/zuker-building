@@ -9,6 +9,12 @@ export const servicesIntroSchema: any = {
 			type: "string",
 		},
 		{
+			name: "description",
+			label: "Description",
+			type: "string",
+			ui: { component: "textarea" },
+		},
+		{
 			name: "services",
 			label: "Services",
 			type: "object",

@@ -1,79 +1,74 @@
 ---
-import Contact from "../components/Contact.astro"
-import HeroBanner from "../components/HeroBanner.astro"
-import QuickAbout from "../components/QuickAbout.astro"
-import Layout from "../layouts/Layout.astro"
-import StepCard from "../components/StepCard.astro"
-
 import { client } from "../../tina/__generated__/client"
-import ServicesIntro from "../components/ServicesIntro.astro"
+import About from "../components/About.astro"
+import Contact from "../components/Contact.astro"
+import Hero from "../components/Hero.astro"
+import Process from "../components/Process.astro"
+import Projects from "../components/Projects.astro"
+import Services from "../components/Services.astro"
 import Testimonials from "../components/Testimonials.astro"
-import RecentProject from "../components/RecentProject.astro"
+import Layout from "../layouts/Layout.astro"
 
-const homeData = await client.queries.pages({
-	relativePath: "home.json",
-})
+const { data } = await client.queries.pages({ relativePath: "home.json" })
+const blocks = (data.pages.blocks ?? []).filter((block) => block !== null)
+type Block = (typeof blocks)[number]
 
-const quickAboutData = homeData?.data?.pages?.blocks?.filter(
-	(block) => block?.__typename === "PagesBlocksQuickAbout",
-)[0]
-const servicesData = homeData?.data?.pages?.blocks?.filter(
-	(block) => block?.__typename === "PagesBlocksServicesIntro",
-)[0]
+function find<T extends Block["__typename"]>(type: T) {
+	return blocks.find(
+		(block): block is Extract<Block, { __typename: T }> =>
+			block.__typename === type,
+	)
+}
 
-const testimonialsData = homeData?.data?.pages?.blocks?.filter(
-	(block) => block?.__typename === "PagesBlocksTestimonials",
-)[0]
+const hero = find("PagesBlocksHero")
+const services = find("PagesBlocksServicesIntro")
+const projects = find("PagesBlocksRecentProject")
+const process = find("PagesBlocksOurProcess")
+const testimonials = find("PagesBlocksTestimonials")
+const about = find("PagesBlocksQuickAbout")
 
-const recentProjectData = homeData?.data?.pages?.blocks?.filter(
-	(block) => block?.__typename === "PagesBlocksRecentProject",
-)[0]
-
-const stepsCards = homeData?.data?.pages?.blocks?.filter(
-	(block) => block?.__typename === "PagesBlocksOurProcess",
-)[0].cards
-console.log(stepsCards)
+// Editors can leave items half filled in. Only complete ones are shown, and a
+// section with nothing to show is left out.
+const serviceNames = (services?.services ?? []).flatMap((s) => s?.title || [])
+const projectImages = [projects?.preImage, projects?.postImage].filter(
+	(src): src is string => Boolean(src),
+)
+const steps = (process?.cards ?? []).flatMap((card) =>
+	card?.title
+		? [{ title: card.title, description: card.description ?? "" }]
+		: [],
+)
+const quotes = (testimonials?.testimonials ?? []).flatMap((t) =>
+	t?.quote ? [{ name: t.name ?? "", quote: t.quote, rating: t.rating }] : [],
+)
 ---
 
-<Layout title="Zuker Building">
-	<main class="h-dvh flex flex-col items-center">
-		<HeroBanner />
-	</main>
+<Layout title="Zuker Building | Home renovations in Oakland County">
+	{hero?.heading && <Hero {...hero} />}
+	{serviceNames.length > 0 && (
+		<Services
+			heading={services?.heading}
+			description={services?.description}
+			services={serviceNames}
+		/>
+	)}
+	{projectImages.length > 0 && (
+		<Projects
+			heading={projects?.heading}
+			description={projects?.recentProjectDescription}
+			images={projectImages}
+		/>
+	)}
+	{steps.length > 0 && <Process heading={process?.heading} steps={steps} />}
+	{quotes.length > 0 && (
+		<Testimonials heading={testimonials?.heading} testimonials={quotes} />
+	)}
+	{about?.quickAboutDescription && (
+		<About
+			heading={about.quickAboutTitle}
+			description={about.quickAboutDescription}
+			image={about.quickAboutImage}
+		/>
+	)}
 	<Contact />
-	<div>
-		<h2 class="text-4xl text-slate-600 text-center pt-8 pb-8">Our Process</h2>
-	</div>
-	<div
-		class="flex flex-wrap flex-col sm:flex-row items-center justify-evenly pt-8 pb-8"
-	>
-		{
-			stepsCards?.map((card, index) => (
-				<StepCard
-					title={card?.title as string}
-					body={card?.description as string}
-					stepNumber={card?.number as number}
-					image={card?.image as string}
-				/>
-			))
-		}
-	</div>
-	<QuickAbout
-		title={quickAboutData?.quickAboutTitle as string}
-		description={quickAboutData?.quickAboutDescription as string}
-		image={quickAboutData?.quickAboutImage as string}
-	/>
-	<ServicesIntro
-		heading={servicesData?.heading as string}
-		services={servicesData?.services as []}
-	/>
-	<Testimonials
-		testimonials={testimonialsData?.testimonials as []}
-		heading={testimonialsData?.heading as string}
-	/>
-	<RecentProject
-		heading={recentProjectData?.heading as string}
-		description={recentProjectData?.recentProjectDescription as string}
-		preImage={recentProjectData?.preImage as string}
-		postImage={recentProjectData?.postImage as string}
-	/>
 </Layout>

@@ -1,0 +1,30 @@
+---
+interface Props {
+	heading?: string | null
+	steps: { title: string; description: string }[]
+}
+
+const { heading, steps } = Astro.props
+---
+
+<section aria-labelledby="process-heading">
+	<div class="wrap py-20 md:py-28">
+		<h2 id="process-heading" class="section-title text-navy">
+			{heading || "How it works"}
+		</h2>
+		<ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+			{steps.map((step, index) => (
+				<li>
+					<span
+						class="block font-slab text-6xl font-bold text-copper"
+						aria-hidden="true"
+					>
+						{index + 1}
+					</span>
+					<h3 class="mt-4 text-2xl text-navy">{step.title}</h3>
+					<p class="mt-2 max-w-xs">{step.description}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>

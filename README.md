@@ -1,54 +1,38 @@
-# Astro Starter Kit: Basics
+# Zuker Building
 
-```sh
-npm create astro@latest -- --template basics
-```
+Website for Zuker Building, built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com) and [TinaCMS](https://tina.io), and hosted on Netlify.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Requirements
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Node 24 (see `.nvmrc`)
+- pnpm 8.15.1 (set in `package.json`)
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Setup
 
-## 🚀 Project Structure
+1. Run `pnpm install`.
+2. Create a `.env` file with the project's Tina Cloud credentials. Builds need these:
 
-Inside of your Astro project, you'll see the following folders and files:
+   ```text
+   PUBLIC_TINA_CLIENT_ID=
+   TINA_TOKEN=
+   ```
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Commands
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Command            | What it does                                                               |
+| :----------------- | :------------------------------------------------------------------------- |
+| `pnpm dev`         | Runs the site at `localhost:4321` using the local files in `content/`      |
+| `pnpm build`       | Builds the CMS admin (contacts Tina Cloud), checks types, builds the site  |
+| `pnpm astro check` | Checks types only                                                          |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+While `pnpm dev` is running, the content editor is at `localhost:4321/admin/index.html`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Where things are
 
-## 🧞 Commands
+- `content/`: page text, navigation and footer, edited through TinaCMS
+- `public/`: photos, logos and icons
+- `src/`: pages, layouts and components
+- `tina/config.ts`: which content can be edited, using the schemas in `src/`
+- `openspec/`: plans for changes to the site
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The contact form sends email through [EmailJS](https://www.emailjs.com), loaded from a CDN in `src/components/Contact.astro`.

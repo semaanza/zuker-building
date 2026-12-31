@@ -1,0 +1,81 @@
+@import "tailwindcss" source("..");
+@import "@fontsource-variable/roboto-slab";
+@import "@fontsource-variable/source-sans-3";
+
+@theme {
+	--font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-slab: "Roboto Slab Variable", ui-serif, Georgia, serif;
+
+	--color-navy: #0f1f33;
+	--color-navy-light: #1b304b;
+	--color-paper: #f7f5f0;
+	--color-ink: #22303f;
+	--color-copper: #a34f00;
+	--color-copper-dark: #843f00;
+	--color-copper-light: #e08a45;
+}
+
+@layer base {
+	html {
+		scroll-padding-top: 5.5rem;
+	}
+
+	body {
+		@apply bg-white font-sans text-lg text-ink;
+	}
+
+	h1,
+	h2,
+	h3 {
+		@apply font-slab font-bold text-balance;
+	}
+
+	/* Tailwind 4 no longer gives buttons a pointer cursor by default. */
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-copper-light);
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+}
+
+@utility wrap {
+	margin-inline: auto;
+	width: 100%;
+	max-width: 80rem;
+	padding-inline: 1.25rem;
+
+	@media (width >= 48rem) {
+		padding-inline: 2.5rem;
+	}
+}
+
+@utility btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.625rem 1.5rem;
+	background-color: var(--color-copper);
+	color: white;
+	font-weight: 600;
+	transition: background-color 150ms;
+
+	&:hover {
+		background-color: var(--color-copper-dark);
+	}
+}
+
+@utility section-title {
+	font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+	line-height: 1.15;
+}

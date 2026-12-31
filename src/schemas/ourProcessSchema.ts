@@ -4,6 +4,11 @@ export const ourProcessSchema = {
 	type: "object",
 	fields: [
 		{
+			name: "heading",
+			label: "Heading",
+			type: "string",
+		},
+		{
 			name: "cards",
 			label: "Cards",
 			type: "object",

@@ -2,28 +2,15 @@
   "title": "home",
   "blocks": [
     {
-      "heading": "Most Recent Project",
-      "recentProjectDescription": "We're thrilled to announce the successful completion of your bathroom renovation! Through careful attention to detail and expert craftsmanship, we've transformed your space into a stunning modern sanctuary. The premium fixtures, elegant tilework, and optimized layout work together seamlessly to create both beauty and functionality. The updated lighting and sophisticated finishes bring a touch of luxury to your daily routine, while the improved storage solutions enhance convenience. We're confident you'll enjoy this revitalized space for years to come and are grateful for the opportunity to bring your vision to life.",
-      "preImage": "/FunPic_20240919_105832717.jpg",
-      "postImage": "/FunPic_20241125_220714978.jpg",
-      "_template": "recentProject"
-    },
-    {
-      "heading": "Testimonials",
-      "testimonials": [
-        {
-          "name": "James",
-          "quote": "\"I recently had my bathroom and kitchen remodeled, and I couldn't be happier with the results! The team was professional, skilled, and attentive to detail throughout the process. They transformed both spaces beautifully, exceeding my expectations. The quality of workmanship and materials used was top-notch. I highly recommend their services to anyone looking to upgrade their home!\""
-        },
-        {
-          "name": "Andrea",
-          "quote": "\"My kitchen remodel by Zuker Building was a game-changer! The team's attention to detail and quality workmanship were top-notch. I'm thrilled with the outcome and highly recommend their services.\""
-        }
-      ],
-      "_template": "testimonials"
+      "heading": "Kitchens, bathrooms and basements, built to last.",
+      "text": "Home renovations and additions, proudly serving Oakland County.",
+      "image": "/IMG_2206.jpg",
+      "imageDescription": "Finished bathroom with a white vanity, black fixtures and sage green walls",
+      "_template": "hero"
     },
     {
       "heading": "Services",
+      "description": "From the first consultation and planning to the final walkthrough, we support you at every stage of your project.",
       "services": [
         {
           "title": "Finish Basements",
@@ -53,12 +40,14 @@
       "_template": "servicesIntro"
     },
     {
-      "quickAboutTitle": "About Us",
-      "quickAboutDescription": "Welcome to Zuker Building, the premier destination for transformative home renovations. Founded by a team of passionate and experienced professionals, Zuker Building is dedicated to elevating living spaces through exceptional craftsmanship and timeless design. Specializing in finished basements, bathrooms, and kitchens, we bring a fresh perspective to every project, focusing on quality and design simplicity. Our goal is to create spaces that not only meet but exceed our clients' expectations, blending functionality with aesthetic appeal seamlessly. At Zuker Building, we believe that a successful renovation is built on three pillars: quality, craftsmanship, and attention to detail. We source the finest materials and employ skilled artisans to ensure that each project is executed to perfection. Our commitment to customer satisfaction drives every decision we make. From the initial consultation to project completion, we prioritize open communication, transparency, and collaboration with our clients. We understand that your home is your sanctuary, and we strive to make the renovation journey as smooth and enjoyable as possible. Whether you're dreaming of a cozy basement retreat, a spa-like bathroom oasis, or a gourmet kitchen that inspires culinary creativity, Zuker Building is here to turn your vision into reality. ",
-      "quickAboutImage": "/Facetune_.jpg",
-      "_template": "quickAbout"
+      "heading": "Before and after",
+      "recentProjectDescription": "Drag the handle to see what changed. Both of these bathrooms got new tile, fixtures and lighting.",
+      "preImage": "/FunPic_20240919_105832717.jpg",
+      "postImage": "/FunPic_20241125_220714978.jpg",
+      "_template": "recentProject"
     },
     {
+      "heading": "How it works",
       "cards": [
         {
           "number": 1,
@@ -86,6 +75,26 @@
         }
       ],
       "_template": "ourProcess"
+    },
+    {
+      "heading": "Testimonials",
+      "testimonials": [
+        {
+          "name": "James",
+          "quote": "\"I recently had my bathroom and kitchen remodeled, and I couldn't be happier with the results! The team was professional, skilled, and attentive to detail throughout the process. They transformed both spaces beautifully, exceeding my expectations. The quality of workmanship and materials used was top-notch. I highly recommend their services to anyone looking to upgrade their home!\""
+        },
+        {
+          "name": "Andrea",
+          "quote": "\"My kitchen remodel by Zuker Building was a game-changer! The team's attention to detail and quality workmanship were top-notch. I'm thrilled with the outcome and highly recommend their services.\""
+        }
+      ],
+      "_template": "testimonials"
+    },
+    {
+      "quickAboutTitle": "About Us",
+      "quickAboutDescription": "Welcome to Zuker Building, the premier destination for transformative home renovations. Founded by a team of passionate and experienced professionals, Zuker Building is dedicated to elevating living spaces through exceptional craftsmanship and timeless design. Specializing in finished basements, bathrooms, and kitchens, we bring a fresh perspective to every project, focusing on quality and design simplicity. Our goal is to create spaces that not only meet but exceed our clients' expectations, blending functionality with aesthetic appeal seamlessly. At Zuker Building, we believe that a successful renovation is built on three pillars: quality, craftsmanship, and attention to detail. We source the finest materials and employ skilled artisans to ensure that each project is executed to perfection. Our commitment to customer satisfaction drives every decision we make. From the initial consultation to project completion, we prioritize open communication, transparency, and collaboration with our clients. We understand that your home is your sanctuary, and we strive to make the renovation journey as smooth and enjoyable as possible. Whether you're dreaming of a cozy basement retreat, a spa-like bathroom oasis, or a gourmet kitchen that inspires culinary creativity, Zuker Building is here to turn your vision into reality. ",
+      "quickAboutImage": "/Facetune_.jpg",
+      "_template": "quickAbout"
     }
   ]
 }

@@ -2,8 +2,12 @@
 	"name": "zuker-building",
 	"type": "module",
 	"version": "0.0.1",
+	"packageManager": "pnpm@8.15.1",
+	"engines": {
+		"node": "24.x"
+	},
 	"scripts": {
-		"dev": "tinacms dev -c \"astro dev\"",
+		"dev": "tinacms dev -c \"astro dev --ignore-lock\"",
 		"start": "tinacms build && astro dev",
 		"build": "tinacms build && pnpm run build:astro",
 		"build:astro": "astro check && astro build",
@@ -16,27 +20,30 @@
 		"tabWidth": 2,
 		"singleQuote": false,
 		"jsxSingleQuote": false,
+		"tailwindStylesheet": "./src/styles/global.css",
 		"plugins": [
 			"prettier-plugin-tailwindcss",
 			"prettier-plugin-astro"
 		]
 	},
 	"dependencies": {
-		"@astrojs/check": "^0.4.1",
-		"@astrojs/netlify": "^5.1.2",
-		"@astrojs/tailwind": "^5.1.0",
-		"astro": "^4.2.4",
-		"emailjs": "^4.0.3",
-		"emailjs-com": "^3.2.0",
-		"tailwindcss": "^3.4.1",
-		"tinacms": "^2.5.0",
-		"typescript": "^5.3.3"
+		"@astrojs/check": "^0.9.12",
+		"@astrojs/netlify": "^8.3.0",
+		"@fontsource-variable/roboto-slab": "^5.3.1",
+		"@fontsource-variable/source-sans-3": "^5.3.2",
+		"@tailwindcss/vite": "^4.3.5",
+		"astro": "^7.5.3",
+		"react": "18.3.1",
+		"react-dom": "18.3.1",
+		"tailwindcss": "^4.3.5",
+		"tinacms": "^3.15.4",
+		"typescript": "^6.0.3"
 	},
 	"devDependencies": {
-		"@tinacms/cli": "^1.6.12",
-		"@types/node": "^20.11.6",
-		"prettier": "3.2.4",
-		"prettier-plugin-astro": "^0.13.0",
-		"prettier-plugin-tailwindcss": "^0.5.11"
+		"@tinacms/cli": "^4.0.7",
+		"@types/node": "^24.19.5",
+		"prettier": "3.10.3",
+		"prettier-plugin-astro": "^1.1.2",
+		"prettier-plugin-tailwindcss": "^0.8.1"
 	}
 }

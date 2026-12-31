@@ -1,20 +1,51 @@
 ---
-import Layout from "../layouts/Layout.astro"
 import { client } from "../../tina/__generated__/client"
-import GalleryComponent from "../components/GalleryComponent.astro"
+import Gallery from "../components/Gallery.astro"
+import Layout from "../layouts/Layout.astro"
 
-const galleryData = await client.queries.pages({
-	relativePath: "gallery.json",
-})
+const { data } = await client.queries.pages({ relativePath: "gallery.json" })
 
-const imageArray = galleryData.data.pages.blocks?.find(
-	(block) => block?.__typename === "PagesBlocksGallery",
-)?.images
+const photos = (data.pages.blocks ?? []).flatMap((block) =>
+	block?.__typename === "PagesBlocksGallery"
+		? (block.images ?? []).flatMap((image) =>
+				image?.image
+					? [
+							{
+								src: image.image,
+								title: image.imageTitle || "Zuker Building project",
+								beforeAfter: Boolean(image.beforeAfter),
+							},
+						]
+					: [],
+			)
+		: [],
+)
 ---
 
-<Layout title="Zuker Building">
-	<div class="flex flex-col items-center">
-		<h1 class="flex text-3xl m-10 font-bold text-slate-600">Gallery</h1>
-		<GalleryComponent imageArray={imageArray as []} />
+<Layout
+	title="Gallery | Zuker Building"
+	description="Finished kitchens, bathrooms and basements by Zuker Building in Oakland County."
+>
+	<div class="bg-navy pb-16 text-white md:pb-24">
+		<div class="wrap py-14 md:py-20">
+			<h1 class="text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] leading-tight">
+				Our work
+			</h1>
+			<p class="mt-4 max-w-3xl text-xl text-white/85">
+				Drag the sliders to see before and after. Select any photo for a closer
+				look.
+			</p>
+		</div>
+		<div class="px-2 md:px-3">
+			<Gallery photos={photos} />
+		</div>
+	</div>
+	<div class="bg-paper">
+		<div class="wrap flex flex-col items-start gap-7 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+			<h2 class="section-title text-navy">Planning something similar?</h2>
+			<a href="/#contact" class="btn min-h-14 shrink-0 text-xl">
+				Request an estimate
+			</a>
+		</div>
 	</div>
 </Layout>

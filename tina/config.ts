@@ -2,6 +2,7 @@ import { defineConfig, defineSchema } from "tinacms"
 import { GlobalSchema } from "../src/layouts/globalSchema"
 import {
 	gallerySchema,
+	heroSchema,
 	quickAboutSchema,
 	servicesIntroSchema,
 	testimonialsSchema,
@@ -71,6 +72,7 @@ export default defineConfig({
 						type: "object",
 						list: true,
 						templates: [
+							heroSchema,
 							quickAboutSchema,
 							servicesIntroSchema,
 							testimonialsSchema,

@@ -15,13 +15,17 @@ export const recentProjectSchema: any = {
 		},
 		{
 			name: "preImage",
-			label: "Recent Pre Image",
+			label: "First Before and After Image",
 			type: "image",
+			description:
+				"One image with the before photo on the left and the after photo on the right.",
 		},
 		{
 			name: "postImage",
-			label: "Recent Post Image",
+			label: "Second Before and After Image",
 			type: "image",
+			description:
+				"One image with the before photo on the left and the after photo on the right.",
 		},
 	],
 }
